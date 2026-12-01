@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@1.0.0",
+        "/Users/you/src/app"
+      ],
+      "env": {
+        "LOG_LEVEL": "info"
+      },
+      "autoApprove": ["read_file", "list_directory"]
+    },
+    "docs": {
+      "url": "https://mcp.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${MCP_DOCS_TOKEN}"
+      }
+    }
+  }
+}

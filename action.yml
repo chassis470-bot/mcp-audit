@@ -1,0 +1,43 @@
+name: mcp-audit
+description: Static security audit for MCP server configs
+author: Alistair
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: Files or directories to audit, space separated
+    required: false
+    default: "."
+  fail-on:
+    description: Minimum severity that fails the step (critical, high, medium, low, info, none)
+    required: false
+    default: high
+  sarif-file:
+    description: If set, also write SARIF 2.1.0 results to this path
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install and build mcp-audit
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "${GITHUB_ACTION_PATH}"
+        npm ci --no-audit --no-fund
+        npm run build
+
+    - name: Audit MCP configs
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      run: |
+        set -euo pipefail
+        cli="${GITHUB_ACTION_PATH}/dist/cli.js"
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          node "$cli" ${{ inputs.paths }} --sarif --fail-on none > "${{ inputs.sarif-file }}"
+        fi
+        node "$cli" ${{ inputs.paths }} --fail-on "${{ inputs.fail-on }}"

@@ -1,0 +1,45 @@
+name: Bug report
+description: Wrong output, a crash, or a config the parser misses
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: mcp-audit version
+      description: Output of `mcp-audit --version`
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Node version
+      placeholder: macOS 15.2, Node 22.11.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Command, output and, if possible, a redacted config. Never paste a real credential.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed real credentials from any config or output I pasted
+          required: true
+        - label: This is not a security vulnerability in mcp-audit itself (those go through SECURITY.md)
+          required: true

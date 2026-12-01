@@ -1,0 +1,50 @@
+name: Rule request
+description: A config pattern that looks harmless and is not
+title: "rule: "
+labels: ["rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks — rules are the core of this project. Please include the safe counter-example;
+        a rule that fires on everything gets ignored.
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Config snippet that should be flagged
+      description: The smallest JSON that demonstrates the problem. Redact real credentials.
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: risk
+    attributes:
+      label: What goes wrong
+      description: Credential theft, host escape, unpinned code, silent data egress, something else?
+    validations:
+      required: true
+
+  - type: textarea
+    id: safe
+    attributes:
+      label: A similar config that is safe
+      description: Used as the negative test case.
+      render: json
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options: [critical, high, medium, low]
+    validations:
+      required: true
+
+  - type: input
+    id: clients
+    attributes:
+      label: Client(s) affected
+      placeholder: Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Zed
