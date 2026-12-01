@@ -39,7 +39,7 @@ It is a static check: **no network calls, no code execution, and findings never 
 
 ## Install
 
-Until the first npm release, install from GitHub:
+Install from GitHub (the npm package will be published as `@chassis470-bot/mcp-audit`):
 
 ```bash
 # run without installing
